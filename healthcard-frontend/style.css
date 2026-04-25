@@ -1,0 +1,279 @@
+body {
+  margin:0;
+  font-family:sans-serif;
+  background:#ecfeff;
+  color:#0f172a;
+  transition:0.4s;
+}
+
+/* DARK MODE (UPDATED - ONLY BACKGROUND CHANGES) */
+body.dark {
+  background:#0b1220;
+  color:#e0fdfa;
+}
+
+/* NAVBAR (KEEP TEAL ALWAYS SAME) */
+header {
+  display:flex;
+  justify-content:space-between;
+  padding:15px;
+  background:#0d9488;  /* teal */
+  color:white;
+}
+
+/* DO NOT CHANGE NAVBAR IN DARK MODE */
+body.dark header {
+  background:#0d9488 !important;
+}
+
+nav a {
+  margin:10px;
+  cursor:pointer;
+  color:white;
+}
+
+/* SECTIONS */
+.section {
+  display:none;
+  padding:50px;
+  text-align:center;
+  animation:fade 0.6s;
+}
+
+.section.active {
+  display:block;
+}
+
+@keyframes fade {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; }
+}
+
+/* HERO */
+.hero {
+  background:white;
+  color:#0f172a;
+  padding:80px 20px;
+}
+
+/* BUTTON STYLE */
+.buttons button {
+  background:#0d9488;
+  color:white;
+}
+
+/* CARDS */
+.cards, .grid {
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+
+.card, .block {
+  padding:20px;
+  background:white;
+  border-radius:15px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+body.dark .card,
+body.dark .block {
+  background:#134e4a;
+  color:white;
+}
+
+.card:hover {
+  transform:translateY(-10px);
+}
+
+/* INPUT */
+input {
+  display:block;
+  margin:10px auto;
+  padding:12px;
+  width:260px;
+  border-radius:8px;
+  border:1px solid #0d9488;
+}
+
+/* BUTTON */
+button {
+  margin:10px;
+  padding:10px 18px;
+  border:none;
+  border-radius:10px;
+  background:#0d9488;
+  color:white;
+  cursor:pointer;
+}
+
+/* SUCCESS */
+.success-card {
+  background:#14b8a6;
+  padding:30px;
+  border-radius:20px;
+  color:white;
+}
+
+/* HEALTH CARD */
+.health-card {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:380px;
+  margin:auto;
+  padding:20px;
+  border-radius:15px;
+  background:linear-gradient(135deg,#0d9488,#14b8a6);
+  color:white;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* LEFT SIDE */
+.card-left {
+  text-align:left;
+  width:65%;
+}
+
+.card-logo {
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+.card-left p {
+  margin:5px 0;
+  word-wrap:break-word;
+}
+
+/* RIGHT SIDE QR */
+.card-right {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.card-right img {
+  width:100px;
+  background:white;
+  padding:5px;
+  border-radius:10px;
+}
+
+/* PATIENT ID BELOW QR */
+.qr-id {
+  margin-top:8px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+/* DOCTOR BOX */
+.doctor-box {
+  background:white;
+  padding:20px;
+  margin:20px auto;
+  border-radius:15px;
+  width:300px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+body.dark .doctor-box {
+  background:#134e4a;
+}
+
+.doctor-card {
+  margin-top:20px;
+  padding:20px;
+  background:#e0fdfa;
+  border-radius:15px;
+}
+
+body.dark .doctor-card {
+  background:#022c22;
+}
+
+/* ROLE CARDS */
+#chooseRole .card,
+#chooseLogin .card {
+  width:220px;
+  font-size:18px;
+  font-weight:500;
+}
+
+#cardPreview {
+  display:flex;
+  justify-content:center;
+  margin-top:20px;
+}
+
+/* LEFT SIDE */
+.card-left {
+  width:65%;
+  text-align:left;
+}
+
+/* LOGO STYLE */
+.card-logo {
+  font-size:20px;
+  font-weight:bold;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+/* MAKE TEXT STAND OUT */
+.card-logo span {
+  font-size:22px;
+  letter-spacing:1px;
+}
+
+/* OPTIONAL: underline effect */
+.card-logo::after {
+  content:"";
+  display:block;
+  width:80px;
+  height:3px;
+  background:white;
+  margin-top:5px;
+  border-radius:5px;
+}
+
+.qr-id{
+ margin-top:8px;
+ font-size:12px;
+ font-weight:bold;
+ display:block;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+#profileIcon{
+font-size:28px;
+border:none;
+background:none;
+cursor:pointer;
+}
+
+.profile-card{
+padding:30px;
+text-align:center;
+}
+
+.success-card{
+background: teal;
+padding:30px;
+border-radius:15px;
+text-align:center;
+color:white;
+width:350px;
+margin:auto;
+box-shadow:0 4px 12px rgba(0,0,0,.2);
+}

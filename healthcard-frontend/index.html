@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🩺 Scan2Care</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🩺 Scan2Care</div>
+
+  <nav>
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('about')">About</a>
+    <a onclick="showSection('features')">Features</a>
+    <a onclick="showSection('patientRegister')">Patient</a>
+    <a onclick="showSection('doctorRegister')">Doctor</a>
+  </nav>
+
+  <div id="navButtons">
+
+  <!-- 🌙 Theme button stays always -->
+  <button onclick="toggleTheme()">🌙</button>
+
+  <!-- BEFORE LOGIN -->
+  <button id="loginBtn" onclick="showSection('chooseLogin')">Login</button>
+<button id="startBtn" onclick="showSection('chooseRole')">Get Started</button>
+<button id="profileBtn"
+  onclick="goProfile()"
+  style="display:none;">
+  Profile
+  </button>
+
+<button id="logoutBtn" onclick="logout()" style="display:none;">Logout</button>
+
+  <!-- AFTER LOGIN (hidden initially) -->
+  <button id="profileBtn" onclick="goProfile()" style="display:none;">Profile</button>
+  <button id="logoutBtn" onclick="logout()" style="display:none;">Logout</button>
+
+</div>
+</header>
+
+<!-- HOME -->
+<section id="home" class="section active hero">
+
+<h1>Digital Health Records at Your Fingertips</h1>
+<p>A secure and smart QR-based health card system that allows instant access anytime.</p>
+
+<div class="buttons">
+  <button onclick="showSection('chooseRole')">Get Started</button>
+</div>
+
+<div class="cards">
+  <div class="card">⚡ Instant Access – Scan & view records instantly</div>
+  <div class="card">🔒 Secure Data – Fully protected system</div>
+  <div class="card">📱 Easy to Carry – No paper needed</div>
+  <div class="card">🏥 Doctor Friendly – Quick decisions</div>
+</div>
+
+<h2 style="margin-top:40px;">How It Works</h2>
+<div class="grid">
+  <div class="block">Register & enter details</div>
+  <div class="block">QR Health Card generated</div>
+  <div class="block">Doctor scans QR</div>
+  <div class="block">Data displayed instantly</div>
+</div>
+
+<h2 style="margin-top:40px;">Start using your Digital Health Card today</h2>
+<button onclick="showSection('patientRegister')">Create Your Health Card</button>
+
+</section>
+
+<section id="patientPortal"
+class="section"
+style="display:none;">
+
+<nav class="navbar">
+
+  <h2>Scan2Care</h2>
+
+  <button onclick="showProfile()">
+   👤
+  </button>
+
+</nav>
+
+<!-- home सारखे patient blocks -->
+<div class="home-box">
+
+   <button onclick="showSection('dashboard')">
+      Generate Health Card
+   </button>
+
+   <button onclick="viewMyCard()">
+      View Health Card
+   </button>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+<h2>About Scan2Care</h2>
+
+<p>The QR Based Digital Health Card System replaces traditional paper-based medical records.</p>
+
+<div class="grid">
+  <div class="block">📄 No loss of medical papers</div>
+  <div class="block">⚡ Faster emergency access</div>
+  <div class="block">⏱ Saves time</div>
+  <div class="block">📊 Centralized data</div>
+</div>
+
+<h3>Our Vision</h3>
+<p>To make healthcare smarter, faster, and paperless.</p>
+
+<h3>Why Important?</h3>
+<div class="grid">
+  <div class="block">Improves diagnosis</div>
+  <div class="block">Reduces paperwork</div>
+  <div class="block">Emergency ready</div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section">
+<h2>Features</h2>
+
+<div class="grid">
+  <div class="block">Patient Registration & Login</div>
+  <div class="block">QR Health Card Generation</div>
+  <div class="block">Doctor Access Dashboard</div>
+  <div class="block">Real-time Data Access</div>
+</div>
+
+<h3>Advanced</h3>
+<div class="grid">
+  <div class="block">Emergency Access Mode</div>
+  <div class="block">Medical Report Upload</div>
+  <div class="block">Appointments</div>
+</div>
+</section>
+
+<!-- PATIENT REGISTER -->
+<section id="patientRegister" class="section">
+  <h2>Patient Registration</h2>
+
+  <input id="name" placeholder="Name">
+  <input id="phone" placeholder="Phone">
+  <p id="phoneError" style="color:red; font-size:14px;"></p>
+  <input id="email" placeholder="Email">
+  <input id="pass" placeholder="Password">
+<p id="passError" style="color:red; font-size:14px;"></p>
+
+  <button onclick="register()">Register</button>
+</section>
+
+<!-- SUCCESS -->
+<section id="success" class="section">
+  <div class="success-card">
+    <h2>Success</h2>
+    <p id="msg"></p>
+
+    <button onclick="goNext()">Continue</button>
+      Generate Health Card
+    </button>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="section">
+  <h2>Login</h2>
+
+  <input id="loginEmail" placeholder="Email">
+  <input id="loginPass" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+</section>
+
+</div>
+</section>
+<section id="loginSuccess"
+class="section"
+style="display:none;">
+
+<div class="success-card">
+
+<h2>Login Successful ✅</h2>
+
+<p>You have logged in successfully.</p>
+
+<button onclick="showSection('dashboard')">
+Generate Health Card
+</button>
+
+</div>
+
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="section patient-only">
+  <h2>Generate Health Card</h2>
+
+  <input id="hname" placeholder="Name">
+  <input id="hphone" placeholder="Phone">
+  <p id="phoneError" style="color:red; font-size:14px;"></p>
+  <input id="address" placeholder="Address">
+  <input id="blood" placeholder="Blood Group">
+  <input id="height" placeholder="Height">
+  <input id="weight" placeholder="Weight">
+  <input type="file" id="report">
+
+  
+  <button type="button" onclick="generateCard()">Generate</button>
+
+  <div id="card"></div>
+
+  
+</section>
+<!-- DOCTOR -->
+<!-- DOCTOR REGISTER -->
+<section id="doctorRegister" class="section">
+  <h2>Doctor Registration</h2>
+
+  <input id="dname" placeholder="Name">
+  <input id="demail" placeholder="Email">
+  <input id="dpass" placeholder="Password">
+<p id="dpassError" style="color:red; font-size:14px;"></p>
+
+  <button onclick="registerDoctor()">Register</button>
+</section>
+
+<section id="doctorRegisterSuccess" class="section">
+  <div class="success-card">
+    <h2>Doctor Registered Successfully</h2>
+
+    <button onclick="showSection('doctorLogin')">
+      Login
+    </button>
+  </div>
+</section>
+<section id="doctorAlreadyRegistered" class="section">
+  <div class="success-card">
+    <h2>Already Registered</h2>
+
+    <button onclick="showSection('doctorLogin')">
+      Login
+    </button>
+  </div>
+</section>
+
+<!-- DOCTOR LOGIN -->
+<section id="doctorLogin" class="section">
+  <h2>Doctor Login</h2>
+
+  <input id="docLoginEmail" placeholder="Email">
+  <input id="docLoginPass" placeholder="Password">
+
+  <button onclick="loginDoctor()">Login</button>
+</section>
+
+<!-- DOCTOR DASHBOARD -->
+<section id="doctorDashboard" class="section">
+
+  <h2>Doctor Dashboard</h2>
+  <p>Select how you want to access patient data</p>
+
+  <div class="cards">
+
+    <!-- OPTION 1 -->
+    <div class="card" onclick="showSection('fetchById')">
+      🔍 Access Patient Records by ID
+      <p>Enter patient unique ID to view medical data</p>
+    </div>
+
+    <!-- OPTION 2 -->
+    <div class="card" onclick="showSection('scanQR')">
+      📷 Scan / Upload Health Card QR
+      <p>Scan QR code or upload image to fetch data</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<section id="scanQR" class="section">
+
+  <h2>Scan QR Code</h2>
+
+  <div class="cards">
+
+    <!-- CAMERA -->
+    <div class="card">
+  <h3>Scan using Camera</h3>
+
+  <div id="qr-reader" style="width:300px;margin:auto;"></div>
+
+  <button onclick="startScanner()">Start Scanner</button>
+</div>
+
+    <!-- UPLOAD -->
+    <div class="card">
+      <h3>Upload Health Card</h3>
+
+      <input type="file" id="qrUpload" accept="image/*">
+      <button onclick="scanFromImage()">Scan Uploaded QR</button>
+
+      <div id="qr-reader-temp" style="display:none;"></div>
+    </div>
+
+  </div>
+
+  <!-- RESULT -->
+  <div id="patientDetails"></div>
+
+</section>
+
+
+<section id="fetchById" class="section">
+
+  <h2>Fetch Patient Data</h2>
+
+  <input id="searchId" placeholder="Enter Patient ID">
+<button type="button" onclick="fetchPatientData()">Search</button>
+
+  <div id="patientDetails"></div>
+
+</section>
+
+<section id="qrScanner" class="section">
+
+  <h2>Scan QR Code</h2>
+
+  <video id="qr-video" width="250"></video>
+  <button onclick="startScanner()">Start Scanner</button>
+
+</section>
+
+<section id="chooseRole" class="section">
+
+  <h2>Get Started</h2>
+  <p>Select how you want to continue</p>
+
+  <div class="cards">
+
+  <div class="card" id="patientCard" onclick="showSection('patientRegister')">
+    👩‍⚕️ Register as Patient
+  </div>
+
+  <div class="card" id="doctorCard" onclick="showSection('doctorRegister')">
+    👨‍⚕️ Register as Doctor
+  </div>
+
+</div>
+
+</section>
+
+
+<section id="chooseLogin" class="section">
+
+  <h2>Login</h2>
+  <p>Select how you want to login</p>
+
+  <div class="cards">
+
+    <div class="card" onclick="showSection('login')">
+      👩‍⚕️ Login as Patient
+    </div>
+
+    <div class="card" onclick="showSection('doctorLogin')">
+      👨‍⚕️ Login as Doctor
+    </div>
+
+  </div>
+
+</section>
+
+<section id="registerSuccess" class="section">
+  <div class="success-card">
+    <h2>Registered Successfully</h2>
+    <button onclick="showSection('login')">Login</button>
+  </div>
+</section>
+<section id="alreadyRegistered" class="section">
+  <div class="success-card">
+    <h2>⚠️ Already Registered</h2>
+    <p>You have already created an account.</p>
+
+    <button onclick="showSection('login')">Login</button>
+  </div>
+</section>
+
+<section id="loginSuccess" class="section">
+  <div class="success-card">
+    <h2>Login Successful</h2>
+    <button onclick="showSection('dashboard')">
+Generate Health Card
+</button>
+  </div>
+</section>
+
+<section id="cardPage" class="section">
+
+  <h2>Your Digital Health Card</h2>
+
+  <div id="cardPreview"></div>
+
+  <button onclick="downloadCard()">Download Health Card</button>
+
+</section>
+
+<section id="resultPage" class="section">
+
+  <h2>Patient Details</h2>
+
+  <div id="patientResult"></div>
+
+</section>
+
+<section id="alreadyRegistered" class="section">
+  <div class="success-card">
+    <h2>⚠️ Already Registered</h2>
+    <p>You have already registered. Please login.</p>
+
+    <button onclick="showSection('chooseLogin')">Login</button>
+  </div>
+</section>
+
+<section id="profilePage"
+class="section"
+style="display:none;">
+
+<h2>My Profile</h2>
+
+<div id="profileData"></div>
+
+<button onclick="viewMyCard()">
+Health Card
+</button>
+
+<button onclick="showSection('patientPortal')">
+Back
+</button>
+
+</section>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
